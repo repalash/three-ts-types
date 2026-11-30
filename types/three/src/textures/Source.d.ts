@@ -31,6 +31,14 @@ export class Source {
      */
     readonly isSource: true;
 
+    /**
+     * Flag to check if a given object is of type {@link TextureSource} (the name of {@link Source} in three.js r186
+     * and later).
+     * @remarks This is a _constant_ value
+     * @defaultValue `true`
+     */
+    readonly isTextureSource: true;
+
     readonly id: number;
 
     /**
@@ -73,3 +81,8 @@ export class Source {
      */
     toJSON(meta?: string | {}): SourceJSON;
 }
+
+/**
+ * {@link Source} under its name in three.js r186 and later. It is the same class.
+ */
+export { Source as TextureSource };
