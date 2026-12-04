@@ -11,3 +11,8 @@ imageLoader.load("/path/to/image.png", image => {
     material.map.source = source;
     material.map.offset.x = 0.5;
 });
+
+// the default image of new textures can be set
+imageLoader.load("/path/to/default.png", image => {
+    THREE.Texture.DEFAULT_IMAGE = image;
+});

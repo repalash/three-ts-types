@@ -552,7 +552,7 @@ export class Texture<TImage = unknown, TEventMap extends TextureEventMap = Textu
      *
      * @default null
      */
-    static DEFAULT_IMAGE: null;
+    static DEFAULT_IMAGE: unknown;
     /**
      * The default mapping for all textures.
      *
