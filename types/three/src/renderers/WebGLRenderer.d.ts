@@ -295,12 +295,22 @@ export class WebGLRenderer implements Renderer {
     /**
      * Sets the custom opaque sort function for the WebGLRenderLists. Pass null to use the default painterSortStable function.
      */
-    setOpaqueSort(method: (a: any, b: any) => number): void;
+    setOpaqueSort(method: ((a: any, b: any) => number) | null): void;
 
     /**
      * Sets the custom transparent sort function for the WebGLRenderLists. Pass null to use the default reversePainterSortStable function.
      */
-    setTransparentSort(method: (a: any, b: any) => number): void;
+    setTransparentSort(method: ((a: any, b: any) => number) | null): void;
+
+    /**
+     * three-modded: the function given to {@link setOpaqueSort}, null for the default painterSortStable function.
+     */
+    getOpaqueSort(): ((a: any, b: any) => number) | null;
+
+    /**
+     * three-modded: the function given to {@link setTransparentSort}, null for the default reversePainterSortStable function.
+     */
+    getTransparentSort(): ((a: any, b: any) => number) | null;
 
     /**
      * Returns a THREE.Color instance with the current clear color.
