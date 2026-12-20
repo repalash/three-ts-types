@@ -277,6 +277,29 @@ export class Object3D<TEventMap extends Object3DEventMap = Object3DEventMap> ext
     renderOrder: number;
 
     /**
+     * three-modded: the object (a batch or an instanced mesh) that draws this one. `WebGLRenderer` leaves an object with
+     * `drawnBy` out of its render lists and shadow maps, but not its children. With
+     * `renderer.userData.drawProxiedObjects = true` it is drawn. Not copied by `copy()`, not saved by `toJSON()`.
+     * @defaultValue `null`
+     */
+    drawnBy: Object3D | null;
+
+    /**
+     * three-modded: this object draws other objects (see {@link drawnBy}). It is left out when
+     * `renderer.userData.drawProxiedObjects` is `true`.
+     * @defaultValue `false`
+     */
+    isDrawProxy: boolean;
+
+    /**
+     * three-modded: every mesh under this object has {@link drawnBy}, and there is no light or camera under it.
+     * `WebGLRenderer` does not walk it for its render lists or shadow maps, unless
+     * `renderer.userData.drawProxiedObjects` is `true`.
+     * @defaultValue `false`
+     */
+    proxiedSubtree: boolean;
+
+    /**
      * Array with object's animation clips.
      * @defaultValue `[]`
      */
