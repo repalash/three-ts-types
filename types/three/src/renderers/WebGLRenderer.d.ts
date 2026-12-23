@@ -317,6 +317,16 @@ export class WebGLRenderer {
     setTransparentSort(method: ((a: any, b: any) => number) | null): void;
 
     /**
+     * three-modded: the function given to {@link setOpaqueSort}, null for the default painterSortStable function.
+     */
+    getOpaqueSort(): ((a: any, b: any) => number) | null;
+
+    /**
+     * three-modded: the function given to {@link setTransparentSort}, null for the default reversePainterSortStable function.
+     */
+    getTransparentSort(): ((a: any, b: any) => number) | null;
+
+    /**
      * Returns a THREE.Color instance with the current clear color.
      */
     getClearColor(target: Color): Color;
