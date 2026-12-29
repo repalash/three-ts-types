@@ -35,6 +35,8 @@ export interface Object3DJSONObject {
     up: Vector3Tuple;
 
     matrixAutoUpdate?: boolean;
+    /** three-modded, see {@link Object3D.matrixWorldStatic} */
+    matrixWorldStatic?: boolean;
 
     material?: string | string[];
 
@@ -695,8 +697,8 @@ export class Object3D<TEventMap extends Object3DEventMap = Object3DEventMap> ext
 
     /**
      * three-modded: call it after moving this object (its position, rotation, scale or matrix) in a subtree with
-     * {@link matrixWorldStatic}: the next {@link updateMatrixWorld} updates it and its whole subtree. Elsewhere it is
-     * not needed.
+     * {@link matrixWorldStatic}: the next {@link updateMatrixWorld} updates it and its whole subtree. For a static
+     * object `updateMatrixWorld(true)` does not do it. Elsewhere it is not needed.
      */
     invalidateMatrixWorld(): void;
 
