@@ -235,6 +235,15 @@ export class Object3D<TEventMap extends Object3DEventMap = Object3DEventMap> ext
     matrixWorldNeedsUpdate: boolean;
 
     /**
+     * three-modded: the transforms in this subtree do not change by themselves. {@link updateMatrixWorld} does not walk
+     * it, forced or not, unless its parent's world matrix changed or something in it was invalidated: call
+     * {@link invalidateMatrixWorld} on an object after moving it, this one or any in it. {@link add} does it. Copied by
+     * `copy()` and saved by `toJSON()`.
+     * @defaultValue `false`
+     */
+    matrixWorldStatic: boolean;
+
+    /**
      * The layer membership of the object.
      * @remarks The object is only visible if it has at least one layer in common with the {@link THREE.Object3DCamera | Camera} in use.
      * This property can also be used to filter out unwanted objects in ray-intersection tests when using {@link THREE.Raycaster | Raycaster}.
@@ -683,6 +692,13 @@ export class Object3D<TEventMap extends Object3DEventMap = Object3DEventMap> ext
      * Useful if you cannot wait for the renderer to update it on the next frame, assuming {@link matrixWorldAutoUpdate | .matrixWorldAutoUpdate} set to `true`.
      */
     updateMatrixWorld(force?: boolean): void;
+
+    /**
+     * three-modded: call it after moving this object (its position, rotation, scale or matrix) in a subtree with
+     * {@link matrixWorldStatic}: the next {@link updateMatrixWorld} updates it and its whole subtree. Elsewhere it is
+     * not needed.
+     */
+    invalidateMatrixWorld(): void;
 
     /**
      * Updates the global transform of the object.
